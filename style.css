@@ -1,0 +1,341 @@
+:root {
+  --burgundy: #7a1921;
+  --red: #b42127;
+  --orange: #e24e1b;
+  --yellow: #ffd966;
+  --cream: #fff6e6;
+  --dark: #190a0a;
+  --white: #fff;
+  --light-shadow: 0 12px 48px rgba(122,25,33,.12);
+  --comic-shadow: 0 7px 0 #31070d,0 0 0 4px #fff,0 0 24px 6px rgba(122,25,33,.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', Arial, sans-serif;
+  background: linear-gradient(120deg, var(--burgundy) 0%, var(--red) 100%);
+  color: var(--cream);
+  min-height: 100vh;
+}
+
+.overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: linear-gradient(120deg, var(--burgundy) 60%, var(--red) 100%);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity .7s cubic-bezier(.4,0,.2,1), visibility .7s;
+}
+
+.overlay-content {
+  z-index: 3;
+  text-align: center;
+}
+
+.overlay h1 {
+  font-size: 3.7rem;
+  font-family: 'Permanent Marker', cursive, sans-serif;
+  color: var(--yellow);
+  text-shadow: 0 6px 0 var(--red), 0 0 16px var(--orange);
+  margin: 0 0 16px;
+  letter-spacing: 2px;
+}
+
+.marker {
+  font-family: 'Permanent Marker', cursive, sans-serif;
+  color: var(--yellow);
+  background: none;
+  text-shadow: 0 3px 0 var(--burgundy), 0 0 12px var(--orange);
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  margin-bottom: 40px;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 1px;
+  text-shadow: 0 2px 0 var(--burgundy);
+}
+
+.comic-btn {
+  font-family: 'Permanent Marker', cursive, sans-serif;
+  font-size: 1.4rem;
+  background: var(--red);
+  color: var(--yellow);
+  border: none;
+  border-radius: 16px;
+  padding: 18px 50px;
+  cursor: pointer;
+  box-shadow: var(--comic-shadow);
+  margin-top: 24px;
+  transition: transform .15s, box-shadow .15s, background .3s;
+  text-shadow: 0 2px 0 var(--burgundy);
+}
+.comic-btn:hover {
+  background: var(--orange);
+  color: var(--dark);
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.scroll-down-hero {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.scroll-down-hero span {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  border-bottom: 5px solid var(--yellow);
+  border-right: 5px solid var(--yellow);
+  transform: rotate(45deg);
+  animation: down-arrow 1.5s infinite;
+}
+
+@keyframes down-arrow {
+  0% { opacity: .2; transform: translateY(0) rotate(45deg);}
+  50% { opacity: 1; transform: translateY(14px) rotate(45deg);}
+  100% { opacity: .2; transform: translateY(0) rotate(45deg);}
+}
+
+/* BG-эффект */
+.hero-bg {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: url('https://www.transparenttextures.com/patterns/diagmonds-light.png'), linear-gradient(120deg, var(--burgundy) 60%, var(--red) 100%);
+  opacity: 0.16;
+}
+
+/* NAVBAR */
+header {
+  background: linear-gradient(90deg, var(--burgundy) 90%, var(--red) 100%);
+  box-shadow: var(--light-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.logo {
+  font-weight: 900;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  color: var(--yellow);
+  text-shadow: 0 2px 0 var(--red);
+}
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 36px;
+  margin: 0;
+  padding: 0;
+}
+.navbar a {
+  color: var(--yellow);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.2rem;
+  position: relative;
+  font-family: 'Permanent Marker', cursive, sans-serif;
+  text-shadow: 0 2px 0 var(--burgundy);
+  transition: color .2s;
+}
+.navbar a:hover,
+.navbar a:focus {
+  color: var(--orange);
+}
+
+/* MAIN & SECTIONS */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+.section {
+  margin: 90px 0 90px;
+  padding: 42px 0 0;
+}
+.section-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.section h2 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+.section p {
+  font-size: 1.22rem;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+
+/* Comic-cards */
+.comic-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 38px;
+  margin-top: 44px;
+}
+.comic-card {
+  background: linear-gradient(120deg, #9b2226 60%, #e24e1b 100%);
+  border-radius: 30px 8px 30px 8px;
+  box-shadow: var(--comic-shadow);
+  padding: 38px 22px 34px;
+  text-align: center;
+  transition: transform .15s, box-shadow .15s;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid var(--yellow);
+}
+.comic-card h3 {
+  margin: 18px 0 14px;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--yellow);
+  font-family: 'Permanent Marker', cursive, sans-serif;
+  text-shadow: 0 1px 0 var(--burgundy);
+}
+.comic-card p {
+  margin: 0;
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 1.08rem;
+  text-shadow: 0 1px 0 var(--red);
+}
+.comic-card:hover {
+  transform: scale(1.04) rotate(-1.5deg);
+  box-shadow: 0 18px 60px 0 rgba(122,25,33,.21);
+  background: linear-gradient(110deg, #cf2b2b 60%, #ffd966 100%);
+}
+.comic-icon {
+  font-size: 2.5rem;
+  color: var(--yellow);
+  filter: drop-shadow(0 2px 0 var(--red));
+  margin-bottom: 10px;
+}
+
+/* Comic Stories */
+.comic-stories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px,1fr));
+  gap: 38px;
+  margin-top: 38px;
+}
+.comic-story {
+  background: linear-gradient(120deg, #a73d3d 60%, #e24e1b 100%);
+  border-radius: 30px 8px 30px 8px;
+  box-shadow: var(--comic-shadow);
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px 18px 24px;
+  border: 2.5px solid var(--yellow);
+  transition: transform .18s, box-shadow .18s;
+}
+.comic-story img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 2.5px solid var(--yellow);
+  box-shadow: 0 4px 0 var(--red);
+}
+.comic-story h4 {
+  color: var(--yellow);
+  font-family: 'Permanent Marker', cursive, sans-serif;
+  font-weight: 700;
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  text-shadow: 0 1px 0 var(--burgundy);
+}
+.comic-story p {
+  font-size: 1.02rem;
+  color: var(--cream);
+  margin: 0;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Contact form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.contact-form input,
+.contact-form textarea {
+  border: 2px solid var(--red);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 1.06rem;
+  font-family: inherit;
+  background: var(--cream);
+  color: var(--dark);
+  font-weight: 600;
+  transition: border .2s;
+  resize: none;
+  box-shadow: 0 2px 0 var(--burgundy);
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+.contact-form button {
+  font-family: 'Permanent Marker', cursive, sans-serif;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 32px 0 10px;
+  color: var(--yellow);
+  font-size: 1.05rem;
+  background: none;
+  margin-top: 24px;
+  text-shadow: 0 2px 0 var(--burgundy);
+}
+
+/* Анимация появления секций */
+.animate { opacity: 0; transform: translateY(50px) scale(.98); transition: opacity .9s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.4,0,.2,1);}
+.animate.in-view { opacity: 1; transform: none; }
+
+@media (max-width: 1050px) {
+  .navbar { padding: 0 15px; }
+  main { padding: 0 10px 32px; }
+  .section-content { max-width: 98vw; }
+}
+@media (max-width: 650px) {
+  .overlay h1 { font-size: 2.1rem; }
+  .navbar ul { gap: 16px; }
+  .navbar { height: 52px; }
+  .logo { font-size: 1.1rem; }
+  .section h2 { font-size: 1.2rem;}
+  .comic-cards, .comic-stories { grid-template-columns: 1fr; }
+  .section { margin: 50px 0 50px;}
+}
